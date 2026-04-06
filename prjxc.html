@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title></title>
+	<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+	<script type="text/javascript" src="jquery.validate.min.js"></script>
+	<script type="text/javascript" src="jquery.maskedinput.js"></script>
+	<script type="text/javascript" src="calcDev.js"></script>
+</head>
+<body>
+<style type="text/css">
+	.unit {white-space: nowrap;}
+	fieldset {line-height: 150%; margin: 10px;}
+	input[type="number"] {
+		width: 40px;
+		text-align: right;
+	}
+	#quote input[type="text"] {
+		width: 100px;
+	}
+	select.cms{
+		display: none;
+	}
+	#quote label {width: 200px;}
+	ul#deploy {list-style-type: none; padding-left: 15px;}
+	textarea.nda {width: 600px; height: 150px;}
+	#gdesc textarea.desc {width: 600px; height: 150px;}
+	#xdesc textarea.desc {width: 600px; height: 100px;}
+	#gdesc, #quote, #xdesc, #ndacont {display: none;}
+</style>
+<form id="prj" name="prj">
+<div id="calculator">
+	<h2>Software Development Project Estimator</h2><br />
+	<div id="#init">
+		Name:<input type="text" id="name" name="Name" class="client" required/><br /><br />
+		Email:<input type="email" id="email" name="Email" class="client" required/><br /><br />
+		<div id="ndacont">
+			<textarea id="ndatxt" name="Confidentiality_Agreement" class="nda" disabled>
+Confidentiality Agreement
+It is understood and agreed to that the below identified discloser of confidential information may provide certain information that is and must be kept confidential. To ensure the protection of such information, and to preserve any confidentiality necessary under patent and/or trade secret laws, it is agreed that
+1. The Confidential Information to be disclosed can be described as and includes:
+Invention description(s), technical and business information relating to proprietary ideas and inventions, ideas, patentable ideas, trade secrets, drawings and/or illustrations, patent searches, existing and/or contemplated products and services, research and development, production, costs, profit and margin information, finances and financial projections, customers, clients, marketing, and current or future business plans and models, regardless of whether such information is designated as â€œConfidential Informationâ€? at the time of its disclosure.
+2. The Recipient agrees not to disclose the confidential information obtained from the discloser to anyone unless required to do so by law.
+3. This Agreement states the entire agreement between the parties concerning the disclosure of Confidential Information. Any addition or modification to this Agreement must be made in writing and signed by the parties.
+4. If any of the provisions of this Agreement are found to be unenforceable, the remainder shall be enforced as fully as possible and the unenforceable provision(s) shall be deemed modified to the limited extent required to permit enforcement of the Agreement as a whole.
+WHEREFORE, the parties acknowledge that they have read and understand this Agreement and voluntarily accept the duties and obligations set forth herein.
+
+Recipient of Confidential Information:
+Name: Innovawer
+Date: %DATE%
+Aggreed
+
+Discloser of Confidential Information:
+Name: %NAME%
+Date: %DATE%</textarea><br />
+			<input type="checkbox" id="nda" name="nda" value="nda" />Agree to the Confidentiality Agreement to protect your property* and to continue<br />
+			<sub>*You will be emailed a copy of the Confidentiality Agreement for your records</sub><br />
+		</div>
+	</div>
+	<br />
+	<div id="gdesc">
+		<h3>General Project Description</h3>
+		Project Name/Title:<input type="text" id="pnam" name="Project_Name" minlength="2" required/><br /><br />
+		Description:<br />
+		<textarea id="gdsc" name="Project_Description" class="desc"></textarea><br /><br />
+		<div>
+			Number of Pages/Features* to create/modify/fix: <input type="number" id="np" name="Features" value="0" size="4" />
+			<span class="unit"><input type="checkbox" value="0.70" id="ucms" name="Use_CMS" class="cms"><label for="ucms">Use CMS </label>
+			<select id="scms" name="CMS" class="cms">
+				<optgroup label="Blogs">
+					<option value="" url="">B2evolution</option>
+					<option value="" url="">LifeType</option>
+					<option value="" url="" selected>Wordpress</option>
+				</optgroup>
+				<optgroup label="Content">
+					<option value="" url="">Drupal</option>
+					<option value="" url="">Joomla</option>
+					<option value="" url="">Mambo</option>
+					<option value="" url="">Qwl</option>
+					<option value="" url="">Typo3</option>
+					<option value="" url="">Xoos</option>
+				</optgroup>
+				<optgroup label="eCommerce">
+					<option value="" url="">Magento</option>
+					<option value="" url="">PrestaShop</option>
+					<option value="" url="">OpenCart</option>
+					<option value="" url="">XCart</option>
+				</optgroup>
+				<option value="" url="">Other</option>
+			</select>
+			</span>
+			<br />
+			<sub>*Pages may contain more thant 1 feature, please use your best judgement for a more acurrate estiame.</sub><br />
+		</div>
+		<br />
+		<fieldset>
+			<legend>OS/Environment:</legend>
+			<span class="unit"><input type="checkbox" id="envunix" name="Environment[]" value="Unix" /><label for="envunix">Unix/Linux/BSD</label></span>
+			<span class="unit"><input type="checkbox" id="envwin" name="Environment[]" value="Windows" /><label for="envwin">Windows (8, 10, etc.)</label></span>
+			<span class="unit"><input type="checkbox" id="envosx" name="Environment[]" value="OSX" /><label for="envosx">OSX</label></span>
+			<span class="unit"><input type="checkbox" id="envios" name="Environment[]" value="iOS" /><label for="envios">iOS</label></span>
+			<span class="unit"><input type="checkbox" id="envandroid" name="Environment[]" value="Andriod" /><label for="envandroid">Android</label></span>
+			<span class="unit"><input type="checkbox" id="envother" name="Environment[]" value="Other" /><label for="envother">Other/Unknown</label></span>
+		</fieldset>
+		<fieldset>
+			<legend>Technologies/Languages:</legend>
+			<span class="unit"><input type="checkbox" id="techtml5" name="Technologies[]" value="HTML5" /><label for="techtml5">HTML5</label></span>
+			<span class="unit"><input type="checkbox" id="teccss" name="Technologies[]" value="CSS" /><label for="teccss">CSS</label></span>
+			<span class="unit"><input type="checkbox" id="tecjs" name="Technologies[]" value="Javascript" /><label for="tecjs">Javascript</label></span>
+			<span class="unit"><input type="checkbox" id="tecjq" name="Technologies[]" value="jQuery" /><label for="tecjq">jQuery</label></span>
+			<span class="unit"><input type="checkbox" id="tecnjs" name="Technologies[]" value="Node.js" /><label for="tecnjs">Node.js</label></span>
+			<span class="unit"><input type="checkbox" id="tecphp" name="Technologies[]" value="PHP" /><label for="tecphp">PHP</label></span>
+			<span class="unit"><input type="checkbox" id="tecjava" name="Technologies[]" value="Java" /><label for="tecjava">Java</label></span>
+			<span class="unit"><input type="checkbox" id="tec.net" name="Technologies[].net" value=".Net" /><label for="tec.net">.Net/C#/VB/ASP</label></span>
+			<span class="unit"><input type="checkbox" id="tecc" name="Technologies[]" value="C++" /><label for="tecc">C/C#/C++</label></span>
+			<span class="unit"><input type="checkbox" id="tecperl" name="Technologies[]" value="Perl" /><label for="tecperl">Perl</label></span>
+			<span class="unit"><input type="checkbox" id="tecror" name="Technologies[]" value="RoR" /><label for="tecror">RoR</label></span>
+			<span class="unit"><input type="checkbox" id="tecphy" name="Technologies[]" value="Phyton" /><label for="tecphy">Phyton</label></span>
+			<span class="unit"><input type="checkbox" id="tecfla" name="Technologies[]" value="Flash" /><label for="tecfla">Flash/Actionstcrip</label></span>
+			<span class="unit"><input type="checkbox" id="tecjson" name="Technologies[]" value="JSON" /><label for="tecjson">JSON</label></span>
+			<span class="unit"><input type="checkbox" id="tecxml" name="Technologies[]" value="XML" /><label for="tecxml">XML</label></span>
+			<span class="unit"><input type="checkbox" id="tececo" name="Technologies[]" value="eCommerce" /><label for="tececo">eCommerce</label></span>
+			<span class="unit"><input type="checkbox" id="tecmvc" name="Technologies[]" value="MVC" /><label for="tecmvc">MVC</label></span>
+			<span class="unit"><input type="checkbox" id="tecother" name="Technologies[]" value="Other" /><label for="tecother">Other/Unknown</label></span>
+		</fieldset>
+		<fieldset>
+			<legend>Databases/Cloud/Distributed:</legend>
+			<span class="unit"><input type="checkbox" id="dbmys" name="Databases[]" value="MySQL" /><label for="dbmys">MySQL</label></span>
+			<span class="unit"><input type="checkbox" id="dbmss" name="Databases[]" value="MS-SQL" /><label for="dbmss">MS-SQL</label></span>
+			<span class="unit"><input type="checkbox" id="dbora" name="Databases[]" value="Oracle" /><label for="dbora">Oracle</label></span>
+			<span class="unit"><input type="checkbox" id="dbmon" name="Databases[]" value="Mongo" /><label for="dbmon">Mongo</label></span>
+			<span class="unit"><input type="checkbox" id="dbcb" name="Databases[]" value="Couchbase" /><label for="dbcb">Couchbase</label></span>
+			<span class="unit"><input type="checkbox" id="dbaws" name="Databases[]" value="AWS" /><label for="dbaws">Amazon Web Services</label></span>
+			<span class="unit"><input type="checkbox" id="dbaz" name="Databases[]" value="Azure" /><label for="dbaz">Azure</label></span>
+			<span class="unit"><input type="checkbox" id="dbah" name="Databases[]" value="Hadoop" /><label for="dbah">Apache Hadoop</label></span>
+			<span class="unit"><input type="checkbox" id="dbother" name="Databases[]" value="Other" /><label for="dbother">Other/Unknown</label></span>
+		</fieldset>
+		<fieldset>
+			<legend>Multi-Media:</legend>
+			<span class="unit"><input type="checkbox" id="mmred5" name="MultiMedia[]" value="Red5" /><label for="mmred5">Red5</label></span>
+			<span class="unit"><input type="checkbox" id="mmfms" name="MultiMedia[]" value="FMS" /><label for="mmfms">FMS</label></span>
+			<span class="unit"><input type="checkbox" id="mmyt" name="MultiMedia[]" value="Youtube" /><label for="mmyt">Youtube</label></span>
+			<span class="unit"><input type="checkbox" id="mmother" name="MultiMedia[]" value="Other" /><label for="mmother">Other/Unknown</label></span>
+		</fieldset>
+		<fieldset>
+			<legend>External APIs:</legend>
+			<span class="unit"><input type="checkbox" id="apiface" name="External_API[]" value="Facebook" /><label for="apiface">Facebook</label></span>
+			<span class="unit"><input type="checkbox" id="apitwi" name="External_API[]" value="Twitter" /><label for="apitwi">Twitter</label></span>
+			<span class="unit"><input type="checkbox" id="apiyt" name="External_API[]" value="Youtube" /><label for="apiyt">Youtube</label></span>
+			<span class="unit"><input type="checkbox" id="apigoo" name="External_API[]" value="Google" /><label for="apigoo">Google</label></span>
+			<span class="unit"><input type="checkbox" id="apihl7" name="External_API[]" value="HL7" /><label for="apihl7">HL7</label></span>
+			<span class="unit"><input type="checkbox" id="apipp" name="External_API[]" value="Paypal" /><label for="apipp">Paypal</label></span>
+			<span class="unit"><input type="checkbox" id="apian" name="External_API[]" value="Autorize.net" /><label for="apian">Autorize.net</label></span>
+			<span class="unit"><input type="checkbox" id="apiother" name="External_API[]" value="Other" /><label for="apiother">Other/Unknown</label></span>
+		</fieldset>
+		<fieldset>
+			<legend>Code Existing/Fixing/Porting:</legend>
+			<span class="unit"><input type="checkbox" id="excx" name="Code[]" value="Existing" /><label for="excx">Existing</label></span>
+			<span class="unit"><input type="checkbox" id="exfx" name="Code[]" value="Fix" /><label for="exfx">Fix</label></span>
+			<span class="unit"><input type="checkbox" id="excm" name="Code[]" value="Modify" /><label for="excm">Modify</label></span>
+			<span class="unit"><input type="checkbox" id="excp" name="Code[]" value="Port" /><label for="excp">Port</label></span>
+			<span class="unit"><input type="checkbox" id="exin" name="Code[]" value="Integrate" /><label for="exin">Integrate</label></span>
+		</fieldset>
+		<br />
+		<div id="xdesc">
+			<h4>Extended Descriptions & Files</h4>
+			<div id="pages"></div>
+			<div id="files">upload</div>
+		</div>
+	</div>
+	<br />
+	<div id="quote">
+		<h3>Projects Estimations</h3>
+		<fieldset>
+		   <legend>Step 1:</legend>
+		   <div>&#10003;
+		   		<label>Analisys/Requirements:</label> 
+		   		<input disabled type="number" id="ar" name="Analisys" value="0" mult="1.8" prc="90"/>hrs 
+		   		$<output id="tar" name="Analisys_Price"></output>
+		   </div>
+		   <div>&#10003;Client Revision</div>
+		   <div>&#10003;Deliverables: Report</div>
+		</fieldset>
+		<fieldset>
+		   <legend>Step 2:</legend>
+		   <div>&#10003;
+		   		<label>Design:</label> 
+		   		<input type="number" id="dsg" name="Design" value="0" mult="2"  prc="70"/>hrs 
+		   		$<output id="tdsg" name="Design_Price"></output>
+		   	</div>
+		   <div>&#10003;Client Revision</div>
+		   <div>&#10003;Deliverables: Mockups</div>
+		</fieldset>
+		<fieldset>
+		   <legend>Step 3:</legend>
+		   <div>&#10003;
+		   		<label>Development/Implementation:</label> 
+		   		<input type="number" id="dev0" name="Development" value="0" mult="4"  prc="120"/>hrs 
+		   		$<output id="tdev0" name="Development_Price"></output>
+		   	</div>
+		   <div>&#10003;
+		   		<label>QA:</label> 
+		   		<input type="number" id="qa0" name="QA" value="0" mult="1"  prc="60"/>hrs 
+		   		$<output id="tqa0" name="QA_Price"></output>
+		   	</div>
+		   <div>&#10003;Client Revision</div>
+		   <div>&#10003;Deliverables: Source Code</div>
+		</fieldset>
+		<fieldset>
+		   <legend>Step 4:</legend>
+		   <div>&#10003;
+		   		<label>Modifications:</label> 
+		   		<input type="number" id="dev1" name="Modifications" value="0" mult="2"  prc="110"/>hrs 
+		   		$<output id="tdev1" name="Modifications_Price"></output>
+		   	</div>
+		   <div>&#10003;
+		   		<label>QA & Documenting:</label> 
+		   		<input type="number" id="qa1" name="QA_Documenting" value="0" mult="1"  prc="60"/>hrs 
+		   		$<output id="tqa1" name="QA_Documenting_Price"></output>
+		   	</div>
+		   <div>&#10003;Client Aceptance</div>
+		   <div>&#10003;Deliverables: Source Code & Documentation</div>
+		</fieldset>
+		<fieldset>
+		   <legend>Step 5:</legend>
+		   <div>&#10003;Deployment:</div>
+		   <ul id="deploy">
+			   <li><input type="radio" class="env" id="noe" name="Env" value="0" checked /><label for="noe">No Need</label></li>
+			   <li><input type="radio" class="env" id="mye" name="Env" value="400" /><label for="mye">$400 Our Environment/Servers</label></li>
+			   <li><input type="radio" class="env" id="ote" name="Env" value="800" /><label for="oth">$800 External Environment (Other Servers, Play Store, iTunes, etc.)</label> 
+			   <input type="number" id="env" name="Env_Setup" value="0" prc="90"/>hrs x $90 environment setup</li>
+		   </ul>
+		   <div>&#10003;Other Costs:</div>
+		   <ul>
+			   <li>Hosting: $100/mo</li>
+			   <li>Content Maintenance/Support: $50/hr</li>
+		   </ul>
+		   <div>&#10003;Deliverables: Deployment</div>
+		</fieldset>
+		<div>
+			<h3>Estimation Totals*</h3>
+			<b>Price:</b> $<output id="price"></output>
+			<input type="hidden" id="ipay" name="Initial_Payment" value="0"/>
+			<br />
+			<b>Time:</b> <output id="hrs"></output> Hours or <output id="days"></output> Days or <output id="wks"></output> Weeks<br/>
+			<sub>*This is a raw estimate and number will most likly varied after the initial analisys, feel free to adjust hours and recalculate.</sub>
+		</div>
+		<br />
+		<button id="calc" type="button">Recalculate</button>
+		<button id="rev" name="action" type="submit" value="review">Submit For Review</button> 
+		<button id="srt" name="action" type="submit" value="start">Let's Start With Analysis Now</button>
+	</div>
+</div>
+</form>
+</body>
+</html>
